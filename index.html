@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/confetti.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/confirmDate/confirmDate.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/confirmDate/confirmDate.js"></script>
+  <title>💖💖💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .page {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      height: 100%;
+      width: 100%;
+      padding: 20px;
+      box-sizing: border-box;
+      animation: fadeIn 1s ease;
+    }
+
+    .page.active { display: flex; }
+
+    h1, h2 {
+      color: #fff;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+    }
+
+    button {
+      background: #ff7eb9;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-size: 18px;
+      margin: 10px;
+      cursor: pointer;
+      color: white;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease, background 0.3s;
+    }
+    button:hover { transform: scale(1.1); background: #ff4fa4; }
+
+    form input, form textarea {
+      width: 100%;
+      max-width: 400px;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      font-size: 16px;
+    }
+
+    .form-group { width: 100%; max-width: 400px; text-align: left; margin-bottom: 10px; }
+    label { color: white; font-weight: bold; }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    /* Hearts animation */
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      color: #ff4fa4;
+      pointer-events: none;
+      animation: floatUp 2s ease forwards;
+    }
+    @keyframes floatUp {
+      from {transform: translateY(0); opacity: 1;}
+      to {transform: translateY(-200px); opacity: 0;}
+    }
+
+    /* Fireworks */
+    .fireworks {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .spark {
+      position: absolute;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      animation: explode 1.2s ease-out forwards;
+    }
+    @keyframes explode {
+      from { transform: translate(0, 0) scale(0.2); opacity: 1; }
+      to { transform: translate(var(--x), var(--y)) scale(1); opacity: 0; }
+    }
+    /* Tối ưu cho di động (Màn hình dưới 600px) */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 1.5rem; /* Chữ nhỏ lại để không bị tràn hàng */
+        padding: 0 15px;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+        padding: 0 10px;
+    }
+
+    form {
+        width: 90%; /* Form chiếm gần hết chiều ngang điện thoại */
+    }
+
+    form input, form textarea {
+        font-size: 14px; /* Giảm cỡ chữ trong input để dễ nhìn */
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        margin: 5px;
+    }
+
+    /* Tùy chỉnh màu sắc bảng Flatpickr */
+.flatpickr-calendar {
+    background: #fff0f2 !important;
+    border: none !important;
+    box-shadow: 0 10px 25px rgba(238, 156, 167, 0.3) !important;
+    border-radius: 15px !important;
+}
+
+.flatpickr-day.selected, .flatpickr-day.selected:hover {
+    background: #ff7eb9 !important; /* Màu hồng nút bấm của bạn */
+    border-color: #ff7eb9 !important;
+}
+
+.flatpickr-time input:focus {
+    background: #ffe4e8 !important;
+}
+
+.flatpickr-months .flatpickr-month {
+    color: #ff4fa4 !important;
+    fill: #ff4fa4 !important;
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months {
+    font-weight: bold;
+}
+
+/* Làm cho input trông xịn hơn */
+#time {
+    cursor: pointer;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="%23ff7eb9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>');
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    padding-right: 40px;
+}
+
+    /* Tùy chỉnh ô chọn lịch */
+input[type="datetime-local"] {
+    appearance: none;
+    -webkit-appearance: none;
+    color: #555;
+    font-family: 'Poppins', sans-serif;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+/* Hiệu ứng khi nhấn vào ô lịch */
+input[type="datetime-local"]:focus {
+    border: 2px solid #ff7eb9;
+    box-shadow: 0 0 10px rgba(255, 126, 185, 0.5);
+}
+
+/* Tối ưu hiển thị icon lịch trên Chrome/Safari */
+input::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    filter: invert(0.5) sepia(1) saturate(5) hue-rotate(300deg); /* Chuyển icon sang màu hồng */
+}
+
+    #musicBtn {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        top: 10px;
+        right: 10px;
+    }
+}
+
+    /* Music Button */
+    #musicBtn {
+      position: fixed;
+      top: 20px; right: 20px;
+      z-index: 1000;
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      font-size: 24px;
+      background: #ff7eb9;
+    }
+    .playing { animation: spinMusic 3s linear infinite; }
+    @keyframes spinMusic { 100% { transform: rotate(360deg); } }
+
+    .error { color: #ff4d4d; font-size: 14px; display: none; }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" loop>
+    <source src="./music/NGDQ.mp3" type="audio/mpeg">
+  </audio>
+  <button id="musicBtn">🎵</button>
+
+  <div class="page active" id="page1">
+    <h1> 💕will u heed my call to a coffee?</h1>
+    <div>
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+  </div>
+
+  <div class="page" id="page2">
+    <h2>Yay! Điền giúp anh form này nhe 🌸</h2>
+    <form id="dateForm">
+        <div class="form-group">
+            <label for="time">⏰ Thời gian:</label>
+            <input type="text" id="time" name="time" placeholder="Nhấn để chọn ngày giờ...">
+            <div class="error" id="timeError">em quên chưa chọn ngày giờ nè</div>
+          </div>
+        <div class="form-group">
+          <label>🍽️ Món ăn nữa:</label>
+          <textarea id="food" name="food" rows="2" placeholder="Cái gì cũng được nhé..."></textarea>
+          <div class="error" id="foodError">em muốn ăn gì nè?</div>
+        </div>
+        <div class="form-group">
+          <label>💖 Note:</label>
+          <textarea id="message" name="message" placeholder="..."></textarea>
+          <div class="error" id="messageError">không có gì chú ý hỏ?</div>
+        </div>
+        <button type="submit">Xong rùi</button>
+    </form>
+  </div>
+
+  <div class="page" id="page3">
+    <h1>🎉 Tuyệt vời! 🎉</h1>
+    <h2>Can’t wait to see u. Thank u much! 💖</h2>
+    <div class="fireworks"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script>
+    
+    (function(){ emailjs.init("JZYFQ2RTBTdfqVjov"); })();
+
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const musicBtn = document.getElementById("musicBtn");
+    const bgMusic = document.getElementById("bgMusic");
+    const page1 = document.getElementById("page1");
+    const page2 = document.getElementById("page2");
+    const page3 = document.getElementById("page3");
+    
+    let isPlaying = false;
+
+    // Music Logic
+    function toggleMusic() {
+      if (isPlaying) {
+        bgMusic.pause();
+        musicBtn.innerHTML = "🎵";
+        musicBtn.classList.remove("playing");
+      } else {
+        bgMusic.play();
+        musicBtn.innerHTML = "🎶";
+        musicBtn.classList.add("playing");
+      }
+      isPlaying = !isPlaying;
+    }
+    musicBtn.addEventListener("click", toggleMusic);
+
+    // Hearts Logic
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+      heart.style.left = (Math.random() * window.innerWidth) + "px";
+      heart.style.top = (window.innerHeight - 50) + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 2000);
+    }
+
+    // Buttons Logic
+    yesBtn.addEventListener("click", () => {
+      createHeart();
+      page1.classList.remove("active");
+      page2.classList.add("active");
+      if (!isPlaying) toggleMusic(); // Tự động phát nhạc khi đồng ý
+    });
+
+    // noBtn.addEventListener("mouseover", () => {
+    //   const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    //   const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    //   noBtn.style.position = "absolute";
+    //   noBtn.style.left = x + "px";
+    //   noBtn.style.top = y + "px";
+    // });
+    // Hàm di chuyển nút No
+function moveNoButton() {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+// Chạy trốn khi rê chuột (Máy tính)
+noBtn.addEventListener("mouseover", moveNoButton);
+
+// Chạy trốn khi chạm tay vào (Điện thoại)
+noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault(); // Ngăn việc bấm nhầm vào nút
+    moveNoButton();
+});
+document.addEventListener("DOMContentLoaded", function() {
+    flatpickr("#time", {
+        enableTime: true,
+        dateFormat: "H:i - d/m/Y",
+        minDate: "today",
+        time_24hr: true,
+        // Kích hoạt Plugin ở đây
+        plugins: [
+            new confirmDatePlugin({
+                confirmText: "Xác nhận nè 💖", // Chữ hiển thị trên nút
+                showAlways: true,           // Luôn hiện nút
+                theme: "light"              // Giao diện sáng
+            })
+        ],
+        locale: {
+            firstDayOfWeek: 1
+        }
+    });
+});
+    // Form Logic
+    document.getElementById("dateForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let isValid = true;
+      const inputs = ["time", "food", "message"];
+      
+      inputs.forEach(id => {
+        const el = document.getElementById(id);
+        const err = document.getElementById(id + "Error");
+        if (el.value.trim() === "") {
+          err.style.display = "block";
+          isValid = false;
+        } else {
+          err.style.display = "none";
+        }
+      });
+
+      if (isValid) {
+        emailjs.sendForm("service_m7fhcft", "template_02s0nvz", this)
+          .then(() => {
+            page2.classList.remove("active");
+            page3.classList.add("active");
+            startFireworks();
+          }, (err) => {
+            alert("Lỗi gửi mail: " + JSON.stringify(err));
+          });
+      }
+    });
+
+    // Fireworks Logic
+    function createFirework() {
+      const container = document.querySelector('.fireworks');
+      if (!container) return;
+      const colors = ['#ff004f', '#ffdd00', '#00ffea', '#ff00ff', '#00ff62'];
+      const x = Math.random() * window.innerWidth;
+      const y = Math.random() * (window.innerHeight / 2);
+
+      for (let i = 0; i < 40; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'spark';
+        spark.style.left = x + 'px';
+        spark.style.top = y + 'px';
+        spark.style.background = colors[Math.floor(Math.random() * colors.length)];
+        spark.style.setProperty('--x', (Math.random() - 0.5) * 400 + 'px');
+        spark.style.setProperty('--y', (Math.random() - 0.5) * 400 + 'px');
+        container.appendChild(spark);
+        setTimeout(() => spark.remove(), 1200);
+      }
+    }
+
+    function startFireworks() {
+      setInterval(createFirework, 1000);
+    }
+  </script>
+</body>
+</html>
